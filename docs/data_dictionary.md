@@ -44,3 +44,20 @@ One row per user action. `user_id` links to `users` (one user, many events).
 | checkout_started | User started the payment process |
 
 Signups and subscriptions are not stored as events; they come from the `users` and `subscriptions` tables.
+
+## subscriptions
+One row per paid subscription period. Free users have no rows. `user_id` links to `users`, `plan_id` links to `plans`.
+
+| Column | Type | Description | Example values |
+|---|---|---|---|
+| subscription_id | VARCHAR (primary key) | Unique subscription ID | S00001 |
+| user_id | VARCHAR (foreign key) | Subscriber | U00001 |
+| plan_id | VARCHAR (foreign key) | Chosen plan | P02 |
+| start_date | DATE | Start of this period | 2026-03-20 |
+| end_date | DATE | End of this period; empty if still active | 2026-07-20 |
+| mrr_eur | DECIMAL(10,2) | Monthly recurring revenue (yearly price / 12 for annual billing) | 9.00 |
+| cancel_reason | VARCHAR | Reason given when the user cancels; otherwise empty | Too expensive |
+
+Rules:
+- A plan change closes the current row (`end_date` set, `cancel_reason` empty) and opens a new row.
+- A cancellation has both `end_date` and `cancel_reason`.
