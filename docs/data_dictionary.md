@@ -16,3 +16,31 @@ One row per registered user.
 | user_role | VARCHAR | Role at work | Founder, Manager, Employee |
 
 Names and email addresses are not included because the analysis does not need them.
+
+## events
+One row per user action. `user_id` links to `users` (one user, many events).
+
+| Column | Type | Description | Example values |
+|---|---|---|---|
+| event_id | VARCHAR (primary key) | Unique event ID | E0000001 |
+| user_id | VARCHAR (foreign key) | User who performed the action | U00001 |
+| event_time | TIMESTAMP | Date and time of the action | 2026-03-04 09:15:00 |
+| event_name | VARCHAR | Type of action (see below) | project_created |
+| platform | VARCHAR | Device used for the action | Desktop, Mobile |
+
+### event_name values
+
+| Value | Meaning |
+|---|---|
+| session_start | User opened the app |
+| onboarding_completed | User finished the setup |
+| project_created | User created a project |
+| task_created | User added a task |
+| task_completed | User completed a task |
+| member_invited | User invited a teammate |
+| report_viewed | User viewed a report page |
+| integration_connected | User connected another tool |
+| upgrade_page_viewed | User viewed the paid plans page |
+| checkout_started | User started the payment process |
+
+Signups and subscriptions are not stored as events; they come from the `users` and `subscriptions` tables.
