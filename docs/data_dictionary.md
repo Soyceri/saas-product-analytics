@@ -52,7 +52,7 @@ One row per paid subscription period. Free users have no rows. `user_id` links t
 |---|---|---|---|
 | subscription_id | VARCHAR (primary key) | Unique subscription ID | S00001 |
 | user_id | VARCHAR (foreign key) | Subscriber | U00001 |
-| plan_id | VARCHAR (foreign key) | Chosen plan | P02 |
+| plan_id | VARCHAR (foreign key) | Chosen plan | P01 |
 | start_date | DATE | Start of this period | 2026-03-20 |
 | end_date | DATE | End of this period; empty if still active | 2026-07-20 |
 | mrr_eur | DECIMAL(10,2) | Monthly recurring revenue (yearly price / 12 for annual billing) | 9.00 |
@@ -61,3 +61,26 @@ One row per paid subscription period. Free users have no rows. `user_id` links t
 Rules:
 - A plan change closes the current row (`end_date` set, `cancel_reason` empty) and opens a new row.
 - A cancellation has both `end_date` and `cancel_reason`.
+
+## payments
+One row per payment attempt. `subscription_id` links to `subscriptions` (one subscription, many payments).
+
+| Column | Type | Description | Example values |
+|---|---|---|---|
+| payment_id | VARCHAR (primary key) | Unique payment ID | PAY000001 |
+| subscription_id | VARCHAR (foreign key) | Subscription being paid | S00001 |
+| payment_date | DATE | Date of the attempt | 2026-03-20 |
+| amount_eur | DECIMAL(10,2) | Amount | 9.00 |
+| status | VARCHAR | Result | succeeded, failed, refunded |
+
+## plans
+The price list (fictional prices). The free tier has no row because free users have no subscription.
+
+| plan_id (primary key) | plan_name | billing_cycle | price_eur |
+|---|---|---|---|
+| P01 | Pro | monthly | 9.00 |
+| P02 | Pro | annual | 90.00 |
+| P03 | Business | monthly | 19.00 |
+| P04 | Business | annual | 190.00 |
+
+Column types: `plan_id`, `plan_name`, `billing_cycle` are VARCHAR; `price_eur` is DECIMAL(10,2).
