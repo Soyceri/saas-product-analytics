@@ -1,0 +1,5 @@
+plan_id,plan_name,billing_cycle,price_eur
+P01,Pro,monthly,9.00
+P02,Pro,annual,90.00
+P03,Business,monthly,19.00
+P04,Business,annual,190.00

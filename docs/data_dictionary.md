@@ -84,3 +84,7 @@ The price list (fictional prices). The free tier has no row because free users h
 | P04 | Business | annual | 190.00 |
 
 Column types: `plan_id`, `plan_name`, `billing_cycle` are VARCHAR; `price_eur` is DECIMAL(10,2).
+
+## Data period and quality
+- Period: 2025-06-01 to 2026-11-30 (18 months).
+- The CSV files are raw data and may contain quality issues (for example duplicates or missing values). They are checked and cleaned before the analysis.
