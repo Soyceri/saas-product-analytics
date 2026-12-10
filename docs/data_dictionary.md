@@ -33,7 +33,7 @@ One row per user action. `user_id` links to `users` (one user, many events).
 | Value | Meaning |
 |---|---|
 | session_start | User opened the app |
-| onboarding_completed | User finished the setup |
+| onboarding_completed | User finished the setup (the setup can be skipped) |
 | project_created | User created a project |
 | task_created | User added a task |
 | task_completed | User completed a task |

@@ -12,3 +12,20 @@ The data is synthetic; findings describe this dataset only.
 | Mobile | 2,584 | 1,318 | 51.0% |
 
 The gap is 22.6 percentage points. The data shows the difference, not its cause. Query: `sql/02_onboarding_by_device.sql`
+
+## 3. Users who finish onboarding pay more often
+| Onboarding | Users | Paying users | Conversion rate |
+|---|---|---|---|
+| Completed | 5,305 | 617 | 11.6% |
+| Not completed | 2,695 | 113 | 4.2% |
+
+This is a correlation. It does not prove that onboarding causes payment: more interested users may be more likely to do both. An A/B test is needed. Query: `sql/03_conversion_by_onboarding.sql`
+
+The link holds on both devices:
+
+| Device | Completed | Not completed |
+|---|---|---|
+| Desktop | 12.3% | 4.5% |
+| Mobile | 9.6% | 3.9% |
+
+On each device, users who finish onboarding convert about 2.5 to 3 times more often. Query: `sql/04_conversion_by_device_and_onboarding.sql`
